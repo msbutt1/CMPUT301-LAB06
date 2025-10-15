@@ -28,4 +28,39 @@ public class CityList {
         Collections.sort(list);
         return list;
     }
+
+    /**
+     * Deletes a city from the list if it exists.
+     *
+     * @param city
+     *      The city to be removed from the list
+     * @throws IllegalArgumentException
+     *      If the city does not exist in the list
+     */
+    public void delete(City city) {
+        if (!hasCity(city)) {
+            throw new IllegalArgumentException("City not found in the list.");
+        }
+        cities.remove(city);
+    }
+
+    /**
+     * Returns the number of cities currently in the list.
+     *
+     * @return the count of cities
+     */
+    public int countCities() {
+        return cities.size();
+    }
+
+    /**
+     * Checks whether the given city exists in the list.
+     *
+     * @param city
+     *      The city to check for existence
+     * @return true if the city is in the list, false otherwise
+     */
+    public boolean hasCity(City city) {
+        return cities.contains(city);
+    }
 }

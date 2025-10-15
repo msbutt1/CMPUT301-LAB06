@@ -55,4 +55,50 @@ class CityListTest {
         assertEquals(0, city.compareTo(cityList.getCities().get(0)));
         assertEquals(0, mockCity().compareTo(cityList.getCities().get(1)));
     }
+
+
+
+
+
+    @Test
+    public void testDeleteCityRemovesIt() {
+        CityList cityList = new CityList();
+        City edmonton = new City("Edmonton", "Alberta");
+        cityList.add(edmonton);
+
+        assertEquals(1, cityList.countCities());
+        cityList.delete(edmonton);
+        assertEquals(0, cityList.countCities());
+    }
+
+    @Test
+    public void testDeleteCityThrowsExceptionIfNotPresent() {
+        CityList cityList = new CityList();
+        City calgary = new City("Calgary", "Alberta");
+
+        Exception exception = assertThrows(IllegalArgumentException.class, () -> {
+            cityList.delete(calgary);
+        });
+
+        String expectedMessage = "City not found in the list.";
+        String actualMessage = exception.getMessage();
+        assertEquals(expectedMessage, actualMessage);
+    }
+
+    @Test
+    public void testCountCitiesIsAccurate() {
+        CityList cityList = new CityList();
+        City toronto = new City("Toronto", "Ontario");
+        City vancouver = new City("Vancouver", "British Columbia");
+
+        cityList.add(toronto);
+        cityList.add(vancouver);
+
+        assertEquals(2, cityList.countCities());
+
+        cityList.delete(new City("Toronto", "Ontario")); // Now works because equals() is overridden
+        assertEquals(1, cityList.countCities());
+    }
+
+
 }

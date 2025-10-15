@@ -54,6 +54,19 @@ public class City implements Comparable{
         City city = (City) o;
         return this.city.compareTo(city.getCityName()); // this.city refers to the city name
     }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        City cityObj = (City) obj;
+        return city.equals(cityObj.city) && province.equals(cityObj.province);
+    }
+
+    @Override
+    public int hashCode() {
+        return city.hashCode() + province.hashCode();
+    }
 }
 
 
